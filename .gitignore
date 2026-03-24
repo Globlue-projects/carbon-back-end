@@ -1,0 +1,61 @@
+# Maven
+target/
+.m2/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Build
+build/
+.gradle
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# Runtime
+logs/
+*.log
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+*.h2.db
+
+# S3/LocalStack
+.localstack/
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Node (if frontend)
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db

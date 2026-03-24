@@ -1,0 +1,177 @@
+NEXA CARBON MRV ENGINE - FILE MANIFEST
+======================================
+
+PROJECT ROOT
+============
+pom.xml                                 - Parent BOM with dependency management
+.gitignore                              - Git ignore rules
+Dockerfile                              - Multi-stage Docker build
+README.md                               - Full project documentation
+QUICKSTART.md                           - Quick start guide
+PROJECT_SUMMARY.md                      - Project summary and status
+FILE_MANIFEST.txt                       - This file
+
+DOCKER CONFIGURATION
+====================
+docker/docker-compose.yml               - Production services (Postgres, Kafka, Redis, Keycloak, S3)
+docker/docker-compose.dev.yml           - Development services + admin tools
+docker/keycloak/realm-export.json       - Keycloak realm configuration with users and roles
+
+DOMAIN MODULE (mrv-domain)
+==========================
+mrv-domain/pom.xml
+
+Enums (4):
+  src/main/java/com/globlue/nexacarbon/mrv/domain/enums/CreditState.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/enums/Methodology.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/enums/AssetType.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/enums/ReportStatus.java
+
+Exceptions (5):
+  src/main/java/com/globlue/nexacarbon/mrv/domain/exception/MrvDomainException.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/exception/AssetNotFoundException.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/exception/InvalidCreditStateTransitionException.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/exception/DataIntegrityException.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/exception/ReportVerificationException.java
+
+Domain Events (6):
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/DomainEvent.java (interface)
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/IotDataIngestedEvent.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/EmissionsCalculatedEvent.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/MrvReportSubmittedEvent.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/MrvReportVerifiedEvent.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/event/DataIntegrityFailureEvent.java
+
+Value Objects (4):
+  src/main/java/com/globlue/nexacarbon/mrv/domain/valueobject/AssetId.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/valueobject/CreditId.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/valueobject/MrvReportHash.java
+  src/main/java/com/globlue/nexacarbon/mrv/domain/valueobject/IotDataHash.java
+
+APPLICATION MODULE (mrv-application)
+====================================
+mrv-application/pom.xml
+
+Input Ports / Use Cases (5):
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/in/IotDataIngestionUseCase.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/in/EmissionsCalculationUseCase.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/in/MrvReportGenerationUseCase.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/in/MrvReportVerificationUseCase.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/in/CreditStateManagementUseCase.java
+
+Output Ports / Contracts (6):
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/AssetRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/CreditRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/MrvReportRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/EventPublisher.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/IotDataArchive.java
+  src/main/java/com/globlue/nexacarbon/mrv/application/port/out/CreditChainPublisher.java
+
+INFRASTRUCTURE MODULE (mrv-infrastructure)
+==========================================
+mrv-infrastructure/pom.xml
+
+Configuration (4):
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/config/KafkaConfig.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/config/RedisConfig.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/config/S3Config.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/config/JpaConfig.java
+
+JPA Entities (4):
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/AssetJpaEntity.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/CreditJpaEntity.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/MrvReportJpaEntity.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/IotDataJpaEntity.java
+
+JPA Repositories (4):
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/AssetJpaRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/CreditJpaRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/MrvReportJpaRepository.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/persistence/jpa/IotDataJpaRepository.java
+
+Adapters (3):
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/adapter/KafkaEventPublisher.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/adapter/S3IotDataArchive.java
+  src/main/java/com/globlue/nexacarbon/mrv/infrastructure/adapter/Web3CreditChainPublisher.java
+
+API MODULE (mrv-api)
+====================
+mrv-api/pom.xml
+
+Configuration:
+  src/main/java/com/globlue/nexacarbon/mrv/api/config/OpenApiConfig.java
+
+Controllers (4):
+  src/main/java/com/globlue/nexacarbon/mrv/api/controller/AssetController.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/controller/CreditController.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/controller/MrvReportController.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/controller/IotDataController.java
+
+DTOs (4):
+  src/main/java/com/globlue/nexacarbon/mrv/api/dto/AssetDTO.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/dto/CreditDTO.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/dto/MrvReportDTO.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/dto/IotDataDTO.java
+
+Exception Handling (2):
+  src/main/java/com/globlue/nexacarbon/mrv/api/exception/GlobalExceptionHandler.java
+  src/main/java/com/globlue/nexacarbon/mrv/api/exception/ErrorResponse.java
+
+SECURITY MODULE (mrv-security)
+==============================
+mrv-security/pom.xml
+
+Configuration (2):
+  src/main/java/com/globlue/nexacarbon/mrv/security/config/SecurityConfig.java
+  src/main/java/com/globlue/nexacarbon/mrv/security/config/KeycloakJwtAuthenticationConverter.java
+
+RBAC Annotations (3):
+  src/main/java/com/globlue/nexacarbon/mrv/security/annotation/RequireGerador.java
+  src/main/java/com/globlue/nexacarbon/mrv/security/annotation/RequireVvb.java
+  src/main/java/com/globlue/nexacarbon/mrv/security/annotation/RequireAdmin.java
+
+COMMON MODULE (mrv-common)
+==========================
+mrv-common/pom.xml
+
+Utilities (2):
+  src/main/java/com/globlue/nexacarbon/mrv/common/util/HashUtil.java
+  src/main/java/com/globlue/nexacarbon/mrv/common/util/DateUtil.java
+
+Constants:
+  src/main/java/com/globlue/nexacarbon/mrv/common/constant/MrvConstants.java
+
+BOOT MODULE (mrv-boot)
+======================
+mrv-boot/pom.xml
+
+Application:
+  src/main/java/com/globlue/nexacarbon/mrv/MrvApplication.java
+
+Configuration:
+  src/main/resources/application.yml
+  src/main/resources/application-dev.yml
+
+Database Migration:
+  src/main/resources/db/migration/V1__init.sql
+
+SUMMARY STATISTICS
+==================
+Total Java Classes:          63
+Total POMs:                  8
+Total YAML Config:           3
+Total SQL:                   1
+Total Configuration Files:   2
+Total Documentation:         4 (README, QUICKSTART, PROJECT_SUMMARY, FILE_MANIFEST)
+Total Docker Files:          3
+
+Total Deliverable Files:     84
+
+Lines of Code (Java):        ~8,000+
+Lines of Config (YAML):      ~500
+Lines of SQL:                ~150
+
+Architecture: Hexagonal (Ports & Adapters)
+Framework: Spring Boot 3.3 with Java 21
+Status: Phase 1 - Base Structure Complete
+

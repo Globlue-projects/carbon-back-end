@@ -1,0 +1,89 @@
+version: '3.8'
+
+# Extension of docker-compose.yml with additional development services
+
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+    environment:
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=timescaledb"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: nexa-pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    networks:
+      - nexa-network
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: nexa-kafka-ui
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_CLUSTERS_0_NAME: nexa
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    ports:
+      - "8081:8080"
+    networks:
+      - nexa-network
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: nexa-redis-commander
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    ports:
+      - "8082:8081"
+    networks:
+      - nexa-network
+
+  # Application service (for local development)
+  mrv-app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: nexa-mrv-app
+    depends_on:
+      - postgres
+      - kafka
+      - redis
+      - localstack
+      - keycloak
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/nexa_carbon_mrv
+      SPRING_DATASOURCE_USERNAME: nexa_user
+      SPRING_DATASOURCE_PASSWORD: nexa_password
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AWS_REGION: us-east-1
+      AWS_S3_BUCKET: nexa-carbon-iot-archive
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      AWS_ENDPOINT_URL: http://localstack:4566
+      KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/nexa-carbon
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/nexa-carbon/protocol/openid-connect/certs
+    ports:
+      - "8083:8080"
+    networks:
+      - nexa-network
+
+networks:
+  nexa-network:
+    driver: bridge

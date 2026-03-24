@@ -1,0 +1,56 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5434/nexa_carbon_mrv}
+    username: ${DB_USER:nexa_user}
+    password: ${DB_PASSWORD:nexa_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9093}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:9091/realms/nexa-carbon}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:9091/realms/nexa-carbon/protocol/openid-connect/certs}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.globlue.nexacarbon.mrv: DEBUG
+    org.springframework: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+aws:
+  s3:
+    region: us-east-1
+    bucket: nexa-carbon-iot-archive-dev
+  credentials:
+    access-key: minioadmin
+    secret-key: minioadmin
+
+mrv:
+  blockchain:
+    enabled: false

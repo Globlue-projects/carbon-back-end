@@ -1,0 +1,129 @@
+{
+  "realm": "nexa-carbon",
+  "enabled": true,
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      {
+        "name": "gerador",
+        "description": "Plant operator/generator"
+      },
+      {
+        "name": "vvb",
+        "description": "Verification and Validation Body"
+      },
+      {
+        "name": "comprador",
+        "description": "Carbon credit buyer"
+      },
+      {
+        "name": "admin",
+        "description": "Platform administrator"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mrv-engine",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "mrv-engine-secret",
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:4200/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:4200",
+        "http://localhost:8080"
+      ],
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true,
+      "defaultClientScopes": [
+        "openid",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "gerador-user",
+      "enabled": true,
+      "firstName": "Generator",
+      "lastName": "User",
+      "email": "gerador@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "gerador"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "vvb-user",
+      "enabled": true,
+      "firstName": "Verifier",
+      "lastName": "User",
+      "email": "vvb@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "vvb"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "comprador-user",
+      "enabled": true,
+      "firstName": "Buyer",
+      "lastName": "User",
+      "email": "comprador@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "comprador"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "admin-user",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "User",
+      "email": "admin@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
